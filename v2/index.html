@@ -650,6 +650,10 @@ ol.nsteps span{font-size:15px}
 /* word explanations */
 .jt{border-bottom:2px dotted var(--orange-ink);cursor:help}
 .jt:hover,.jt:focus{background:var(--orange-soft);outline:none}
+/* a glossary term never takes the look of the pill, chip or label it sits in */
+body span.jt.jt{display:inline;background:none;border:0;border-bottom:2px dotted var(--orange-ink);border-radius:0;padding:0;margin:0;font:inherit;color:inherit;width:auto;height:auto;flex:none;transform:none}
+body span.jt.jt:hover,body span.jt.jt:focus{background:var(--orange-soft)}
+.filters2{align-items:center}.filters2>*{margin:0!important;min-width:0}
 #tip{position:fixed;display:none;background:var(--navy);color:#fff;padding:14px 16px;border-radius:14px;font-size:14.5px;line-height:1.5;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 #tip b{display:block;color:var(--sky);font-family:var(--head);font-size:13.5px;margin-bottom:4px}
 #tip a{display:block;margin-top:8px;color:var(--sky);font-size:13px}
@@ -1083,7 +1087,7 @@ const OVPLAIN = {HITL:"a person approves each result", HOTL:"a person supervises
 
 function explainTerms(root){
   if(!root) return;
-  const SKIP="a,button,select,option,input,textarea,summary,script,style,h1,h2,h3,.jt,.tabbtns,.chips,.sdots,nav,svg,.noexplain,.kind,.st,.tg";
+  const SKIP="a,button,select,option,input,textarea,summary,script,style,h1,h2,h3,.jt,.tabbtns,.chips,.sdots,nav,svg,.noexplain,.kind,.st,.tg,.opts,.chips2";
   const SCOPE=".acc-b,.box,.mini div,.txt";
   const used=new Map();
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(!n.nodeValue.trim()||(n.parentElement&&n.parentElement.closest(SKIP)))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -1216,7 +1220,7 @@ const PAGES = {
 
 function routeMap(){ const n=i=>`<a class="rm-s ${i<FIRST_SYS?"a":"b"}" href="#stage-${i}-overview" title="${esc(STAGES[i-1].title)}"><b>${i}</b><span>${esc(STAGES[i-1].short)}</span></a>`, g=k=>`<a class="rm-g" href="#journey-gates" title="${esc(GATES[k].name)}" aria-label="${esc(GATES[k].name)}"><i></i><span>${k}</span></a>`;
   return `<div class="rm"><div class="rm-part"><small>Part A · once per organisation</small><div class="rm-row">${n(1)}${n(2)}</div></div><div class="rm-part"><small>Part B · for each AI system</small><div class="rm-row">${n(3)}${g(1)}${n(4)}${n(5)}${n(6)}${g(2)}${n(7)}${g(3)}${g(4)}</div></div></div>`; }
-function gateBody(g){ const G=GATES[g]; return `<p class="lbl">What leaders need to see</p>${ul(G.ev.replace(/\.$/,"").split("; ").map(esc))}<p class="lbl">Possible decisions</p><div class="chips2">${G.opts.map(o=>`<span>${esc(o)}</span>`).join("")}</div>${G.tool4?`<p class="note">${esc(G.tool4)}</p>`:""}`; }
+function gateBody(g){ const G=GATES[g]; return `<p class="lbl">What leaders need to see</p>${ul(G.ev.replace(/\.$/,"").split("; ").map(s=>esc(s.charAt(0).toUpperCase()+s.slice(1))))}<p class="lbl">Possible decisions</p><div class="chips2">${G.opts.map(o=>`<span>${esc(o)}</span>`).join("")}</div>${G.tool4?`<p class="note">${esc(G.tool4)}</p>`:""}`; }
 
 /* stage screens */
 function stagePage(id, key){ const s=STAGES[id-1], x=X[id], p=PLAIN[id], e=ESS[id];
